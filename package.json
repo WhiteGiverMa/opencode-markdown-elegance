@@ -1,0 +1,36 @@
+{
+  "name": "opencode-markdown-elegance",
+  "version": "0.1.0",
+  "description": "Restrained conversation typography and code ligatures for OpenCode Desktop and Web",
+  "author": "WhiteGiverMa",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/WhiteGiverMa/opencode-markdown-elegance.git" },
+  "homepage": "https://github.com/WhiteGiverMa/opencode-markdown-elegance#readme",
+  "bugs": { "url": "https://github.com/WhiteGiverMa/opencode-markdown-elegance/issues" },
+  "exports": {
+    ".": "./dist/server.js",
+    "./server": "./dist/server.js",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": ["dist", "extension/dist", "README.md", "README.en.md", "LICENSE"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bun run scripts/build.ts",
+    "test:browser": "bun run qa/browser.ts"
+  },
+  "peerDependencies": { "@opencode/plugin": ">=2.4.1 <2.5.0" },
+  "devDependencies": {
+    "@opencode/plugin": "2.4.2",
+    "@types/bun": "1.3.14",
+    "@types/chrome": "0.3.8",
+    "effect": "4.1.0",
+    "lightningcss": "1.33.0",
+    "playwright-core": "1.60.0",
+    "solid-js": "1.9.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-solid": "2.11.10"
+  }
+}

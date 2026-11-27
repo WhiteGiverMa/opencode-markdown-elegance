@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-color-scheme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="theme-color" content="#212121">
+    <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">
+    <title>OpenCode Markdown fixture</title>
+    <style>
+      :root {
+        --font-family-sans: Arial, sans-serif;
+        --font-family-mono: monospace;
+        --v2-font-family-code: var(--font-family-mono);
+        --font-family-mono--font-feature-settings: "liga" 0;
+        --font-size-base: 14px;
+        --line-height-compact: 1.3;
+        --line-height-base: 1.5;
+        --line-height-large: 1.5;
+        --font-weight-medium: 530;
+        --v2-background-bg-deep: #111;
+        --v2-background-bg-base: #222;
+        --v2-background-bg-layer-01: #292929;
+        --v2-background-bg-layer-02: #2f2f2f;
+        --v2-text-text-base: #ececec;
+        --v2-text-text-muted: #999;
+        --v2-text-text-code-path: #ebb98a;
+        --v2-text-text-accent: #a6c8ff;
+        --v2-border-border-muted: #444;
+        --v2-border-border-base: #555;
+        --v2-border-border-strong: #777;
+        --color-background-stronger: #2d2d2d;
+        --v2-elevation-raised: 0 1px 4px #000;
+        font-family: var(--font-family-sans);
+        color: var(--v2-text-text-base);
+        background: var(--v2-background-bg-deep);
+      }
+      @layer base, components;
+      @layer base {
+        pre, code { font: 1em var(--font-family-mono); font-feature-settings: var(--font-family-mono--font-feature-settings); }
+      }
+      main { max-inline-size: 36rem; margin: auto; }
+      #table table { min-inline-size: 46rem; }
+    </style>
+    <style id="host-css"></style>
+    <script id="oc-theme-preload-script"></script>
+  </head>
+  <body>
+    <main id="root">
+      <header id="ui">OpenCode UI</header>
+      <section data-component="text-part">
+        <div data-component="markdown" id="prose" data-code-wrap data-local-links>
+          <div data-markdown-block style="display: contents"><h1 id="first">A restrained heading</h1></div>
+          <div data-markdown-block style="display: contents"><ul id="after-heading"><li>One</li><li>Two</li></ul></div>
+          <div data-markdown-block style="display: contents">
+            <p id="middle">Middle paragraph with <strong><code id="strong-code">foo =&gt; bar</code></strong>,
+              <code id="inline">!=</code>, <code id="path">src/source.ts</code>, and <a href="#first"><code id="linked">linked code</code></a>.
+            </p>
+          </div>
+          <div data-markdown-block style="display: contents"><h2 id="subheading">A second heading</h2></div>
+          <div data-markdown-block style="display: contents">
+            <div data-component="markdown-code" data-language="ts" id="fence">
+              <pre class="highlights"><code id="fenced-code">const fn = (value) =&gt; value !== 0;</code></pre>
+              <div data-slot="markdown-code-toolbar"><button type="button">Copy</button></div>
+            </div>
+          </div>
+          <div data-markdown-block style="display: contents">
+            <blockquote id="quote"><p>Quotation</p></blockquote><hr id="rule">
+          </div>
+          <div data-markdown-block style="display: contents">
+            <div data-component="markdown-table" id="table"><table>
+              <thead><tr><th scope="col">Version</th><th scope="col">Result</th></tr></thead>
+              <tbody><tr><td>Two</td><td>Open</td></tr><tr><td>Three</td><td id="even-cell">Ready</td></tr></tbody>
+            </table></div>
+          </div>
+          <div data-markdown-block style="display: contents">
+            <div data-component="markdown-code" data-language="mermaid" data-mermaid-pending="true" id="pending">
+              <pre class="highlights"><code>graph TD</code></pre><div data-slot="markdown-code-toolbar"></div>
+            </div>
+            <div data-component="markdown-code" data-language="mermaid" data-mermaid-ready="true" id="diagram">
+              <pre class="highlights"><code>graph TD</code></pre><div data-slot="markdown-code-toolbar"></div>
+              <div data-component="markdown-mermaid"><svg width="20" height="20"></svg></div>
+            </div>
+            <div data-component="markdown-code" data-code-content id="replacement">
+              <pre class="highlights"><code>plugin source</code></pre><div data-slot="markdown-code-content">Plugin content</div>
+            </div>
+          </div>
+          <div data-markdown-block style="display: contents"><ol id="last-list"><li id="last-item">Last item</li></ol></div>
+        </div>
+        <div data-slot="text-part-copy-wrapper">Copy / stats</div>
+        <div data-component="tool-output" tabindex="-1">
+          <div data-component="markdown" id="tool">
+            <div data-component="markdown-code"><pre class="highlights"><code id="tool-code">raw tool output</code></pre></div>
+          </div>
+        </div>
+        <div data-component="reasoning-part"><div data-component="markdown" id="reasoning"><h2>Still muted</h2></div></div>
+      </section>
+      <section data-slot="session-compaction-summary">
+        <div data-component="markdown" id="summary"><div data-markdown-block style="display: contents"><p id="last-paragraph">One paragraph summary.</p></div></div>
+      </section>
+      <section data-component="text-part">
+        <div data-component="markdown">
+          <div data-markdown-block style="display: contents">
+            <div data-component="markdown-code" id="edge-fence"><pre class="highlights"><code>only block</code></pre></div>
+          </div>
+        </div>
+      </section>
+      <div data-component="bash-output" data-variant="shell">
+        <div data-slot="bash-scroll"><div data-slot="bash-result"><pre data-slot="bash-pre"><code id="shell">echo '=&gt;'</code></pre></div></div>
+      </div>
+      <div data-component="bash-output"><pre data-slot="bash-pre"><code id="not-shell">!=</code></pre></div>
+      <div data-component="file" data-mode="diff"
+           style="--diffs-font-family: var(--font-family-mono); --diffs-font-features: var(--font-family-mono--font-feature-settings)">
+        <div><diffs-container id="diff"></diffs-container></div>
+      </div>
+      <div data-component="file" data-mode="text" style="--diffs-font-features: var(--font-family-mono--font-feature-settings)">
+        <div><diffs-container id="file"></diffs-container></div>
+      </div>
+    </main>
+  </body>
+</html>

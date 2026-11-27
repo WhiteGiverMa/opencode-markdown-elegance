@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "OpenCode Markdown Elegance",
+  "version": "0.1.0",
+  "description": "Restrained Markdown and code ligatures on OpenCode Web. No effect on other pages.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_title": "Markdown Elegance",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://localhost/*", "*://127.0.0.1/*"],
+      "run_at": "document_end",
+      "js": ["content.js"]
+    },
+    {
+      "matches": ["*://*/*"],
+      "include_globs": ["http://192.168.*/*", "https://192.168.*/*"],
+      "run_at": "document_end",
+      "js": ["content.js"]
+    }
+  ]
+}

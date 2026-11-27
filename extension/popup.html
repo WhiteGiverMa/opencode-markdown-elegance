@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markdown Elegance</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">OpenCode Web</p>
+        <h1>Markdown Elegance</h1>
+        <p class="intro">Quieter headings, tighter spacing, and ligatures where you want them.</p>
+      </header>
+      <fieldset id="preferences" disabled>
+        <legend>Preferences</legend>
+        <label class="toggle" for="markdownElegance">
+          <span>Pi-Web restrained Markdown</span>
+          <input type="checkbox" id="markdownElegance" name="markdownElegance">
+        </label>
+        <div class="field">
+          <label for="headingScale">Heading scale</label>
+          <select id="headingScale" name="headingScale"></select>
+        </div>
+        <div class="field">
+          <label for="ligatures">Code ligatures scope</label>
+          <select id="ligatures" name="ligatures"></select>
+        </div>
+        <div class="field">
+          <label for="codeFont">Code / shell font</label>
+          <p class="hint" id="font-hint">One installed font family. Leave blank to use OpenCode’s font.</p>
+          <input id="codeFont" name="codeFont" type="text" placeholder="Cascadia Code"
+                 autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="font-hint">
+        </div>
+      </fieldset>
+      <p class="status" id="save-status" role="status"></p>
+      <footer>
+        <button id="apply" type="button" aria-describedby="tab-status">Apply to this tab</button>
+        <p class="hint" id="tab-status" role="status">Local and LAN OpenCode pages are styled automatically.</p>
+      </footer>
+    </main>
+  </body>
+</html>
